@@ -37,6 +37,7 @@ const warnings = [];
 
 // 1. Duration & basic META checks
 if (!META) errors.push('Missing META export.');
+const IS_PY = META?.langLabel === 'Python' || /\.py$/.test(META?.title || '');
 const dur = Number(META?.duration || 0);
 if (dur > 45) warnings.push(`Duration is ${dur}s (> 45s). Default TikTok sweet spot is 30-40s.`);
 if (!META?.caretFlare) warnings.push('META.caretFlare is not true (misses warm gold caret glow).');
@@ -75,8 +76,8 @@ for (let i = 0; i < LINES.length; i++) {
   const textLen = (ln.indent || 0) + ln.tokens.reduce((s, tk) => s + (tk.text || '').length, 0);
   const fullText = ln.tokens.map(tk => tk.text || '').join('').trim();
   const isStructuralBrace = /^[\}\)\];,\s]+(\/\/.*)?$/.test(fullText);
-  const isCommentOnly = /^\/\//.test(fullText);
-  const isHeaderLine = i === 0 && /function\s+/.test(fullText);
+  const isCommentOnly = IS_PY ? /^#/.test(fullText) : /^\/\//.test(fullText);
+  const isHeaderLine = i === 0 && (IS_PY ? /^(async\s+)?def\s+/.test(fullText) : /function\s+/.test(fullText));
   const isBodyLyric = !isHeaderLine && !isStructuralBrace;
 
   nonBlankLines.push({ ln, tStart, tEnd, textLen, fullText, isBodyLyric, isCommentOnly });
@@ -273,7 +274,7 @@ for (let idx = 0; idx < nonBlankLines.length; idx++) {
       commaSpaceOffenders.push(`Line ${item.ln.num}`);
     }
     // Real TypeScript control flow / declarations / operators (exclude dotted method names like .let())
-    if (/(?<!\.)\b(const|let|var|if|else|while|for|await|return|try|catch|throw|new|export)\b|=>|&&|\|\|/.test(stripped)) {
+    if (/(?<!\.)\b(const|let|var|if|else|elif|while|for|await|return|try|catch|throw|new|export|def|class|import|from|not|and|or|pass|with|as)\b|=>|&&|\|\|/.test(stripped)) {
       realTsConstructLines++;
     }
   }
@@ -301,7 +302,9 @@ if (brokenIndentOffenders.length >= 2) {
   errors.push(`BROKEN INDENTATION: ${brokenIndentOffenders.join(', ')}. Only indent +2 inside '{' or '(' blocks or on leading '.chainedMethod()' continuations!`);
 }
 if (codeBodyLineCount >= 6 && realTsConstructLines < 2) {
-  errors.push(`NO REAL TS CONTROL FLOW: Only ${realTsConstructLines} body line(s) use real TS constructs (const/let/if/else/while/await/return/&&/=>). Structure lyrics inside authentic TS blocks (need >= 2) so it reads like real production code!`);
+  errors.push(IS_PY
+    ? `NO REAL PYTHON CONTROL FLOW: Only ${realTsConstructLines} body line(s) use real Python constructs (def/if/elif/else/while/for/await/return/and/or/not). Structure lyrics inside authentic Python blocks (need >= 2) so it reads like real production code!`
+    : `NO REAL TS CONTROL FLOW: Only ${realTsConstructLines} body line(s) use real TS constructs (const/let/if/else/while/await/return/&&/=>). Structure lyrics inside authentic TS blocks (need >= 2) so it reads like real production code!`);
 }
 if (Math.abs(openBraces - closeBraces) > 1) {
   errors.push(`UNBALANCED BRACES: ${openBraces} '{' vs ${closeBraces} '}'. Balance code blocks cleanly.`);
@@ -323,7 +326,7 @@ if (lyricsPath && fs.existsSync(lyricsPath) && bodyLines.length >= 4) {
   } catch {
     rawLyr.toLowerCase().replace(/\[[^\]]*\]/g, ' ').replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean).forEach(x => lyrWords.add(x.replace(/'/g, '')));
   }
-  const TS_GLUE = new Set(['const', 'let', 'var', 'if', 'else', 'while', 'for', 'return', 'await', 'async', 'function', 'new', 'try', 'catch', 'echo', 'ask', 'true', 'false', 'null', 'void']);
+  const TS_GLUE = new Set(['const', 'let', 'var', 'if', 'else', 'elif', 'while', 'for', 'return', 'await', 'async', 'function', 'def', 'class', 'import', 'from', 'not', 'and', 'or', 'none', 'true', 'false', 'null', 'void', 'new', 'try', 'catch', 'echo', 'ask', 'self', 'pass', 'print', 'with']);
   let checkedWords = 0, matchedWords = 0;
   const unsungMethods = [];
   for (const bl of bodyLines) {
@@ -409,7 +412,7 @@ for (let i = 0; i < CAMERA_SHOTS.length; i++) {
 }
 
 if (!hasTerminalDive) {
-  errors.push(`MISSING TERMINAL DIVE: No camera shot in final 6s dives into Terminal panel (need panBiasY <= -180, dist 240-270 while TERMINAL_LOGS runs 'bun run').`);
+  errors.push(`MISSING TERMINAL DIVE: No camera shot in final 6s dives into Terminal panel (need panBiasY <= -180, dist 240-270 while TERMINAL_LOGS runs '${IS_PY ? 'python <file>' : 'bun run'}').`);
 }
 
 // Anti-robotic camera gate: reject mechanically looped CAMERA_SHOTS (constant |yaw|, pitch, panBiasX)

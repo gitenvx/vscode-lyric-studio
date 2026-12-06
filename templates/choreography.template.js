@@ -15,11 +15,12 @@
 // ============================================================================
 
 export const META = {
-  title: 'songTitle.ts',       // Active VS Code filename in tab, Explorer & titlebar
+  title: 'song_title.py',       // Active VS Code filename in tab, Explorer & titlebar
   artist: 'Artist Name',       // Artist credit
   author: 'SONG TITLE',        // Song title in CAPS (never a seller watermark)
-  brandTab: 'artist.ts',       // Secondary open tab filename
-  fnName: 'iconicLyricPhrase', // Function name shown in Breadcrumbs
+  brandTab: 'artist.py',       // Secondary open tab filename
+  cwdPath: 'mohfathuloh/lyrics/songtitle-artist', // Custom CWD: root/user + breadcrumb path + terminal ~/ path (segment 1 = user)
+  fnName: 'iconic_lyric_phrase', // Function name shown in Breadcrumbs
   width: 1080,
   height: 1920,
   fps: 120,
@@ -31,8 +32,8 @@ export const META = {
   errorTimes: [5.70, 14.20, 21.10],
   clearErrorAt: 33.85,         // Clears errors to 0 when terminal finishes `bun run`
   // ── IDE identity ──
-  fileIcon: 'TS',
-  langLabel: 'TypeScript',
+  fileIcon: 'PY',
+  langLabel: 'Python',
   tabIconCol: '#fbbf24',
   tab2IconCol: '#fb7185',
   accentCol: '#fbbf24',
@@ -81,18 +82,18 @@ export const PALETTE = {
 };
 
 export const EXPLORER_FILES = [
-  { indent: 1, icon: '▾', iconCol: '#fbbf24', name: 'src', col: '#e2e8f0' },
-  { indent: 2, icon: 'TS', iconCol: '#fbbf24', name: META.title, col: '#ffffff', active: true, git: 'M' },
-  { indent: 2, icon: 'TS', iconCol: '#fb7185', name: META.brandTab, col: '#94a3b8' },
-  { indent: 2, icon: 'TS', iconCol: '#2dd4bf', name: 'memories.d.ts', col: '#64748b' },
-  { indent: 1, icon: '{}', iconCol: '#fb923c', name: 'package.json', col: '#64748b' },
+  { indent: 1, icon: '▾', iconCol: '#fbbf24', name: 'lyrics', col: '#e2e8f0' },
+  { indent: 2, icon: 'PY', iconCol: '#fbbf24', name: META.title, col: '#ffffff', active: true, git: 'M' },
+  { indent: 2, icon: 'PY', iconCol: '#fb7185', name: META.brandTab, col: '#94a3b8' },
+  { indent: 2, icon: 'PY', iconCol: '#2dd4bf', name: 'memories.py', col: '#64748b' },
+  { indent: 1, icon: '{}', iconCol: '#fb923c', name: 'pyproject.toml', col: '#64748b' },
   { indent: 1, icon: 'M↓', iconCol: '#61afef', name: 'README.md', col: '#64748b' },
 ];
 
 export const TERMINAL_LOGS = [
   { t0: 5.75,  t1: 6.20,  prefix: 'warn  ', pCol: '#fbbf24', text: 'ln 3: ts(6133): heart never learned', col: '#cbd5e1' },
   { t0: 14.25, t1: 14.75, prefix: 'error ', pCol: '#ff4d6d', text: 'ln 6: memory is undefined', col: '#fca5a5' },
-  { t0: 32.75, t1: 33.62, prefix: '~/song → ', pCol: '#2dd4bf', text: `bun run ${META.title}`, col: '#ffffff' },
+  { t0: 32.75, t1: 33.62, prefix: 'mohfathuloh@dev ', pCol: '#2dd4bf', text: `~/lyrics/songtitle-artist (main*) $ python ${META.title}`, col: '#ffffff' },
   { t0: 33.88, t1: 34.30, prefix: '✓ ', pCol: '#34d399', text: 'done — 0 errors', col: '#34d399' },
 ];
 
@@ -128,15 +129,14 @@ export const LINES = [
     num: '01', indent: 0, cursorColor: '#ff6b35',
     tokens: [
       tok('async ', 'kw', 0.05, 0.20),
-      tok('function ', 'kw', 0.20, 0.36),
+      tok('def ', 'kw', 0.20, 0.36),
       tok(META.fnName, 'fn', 0.36, 0.62, { hero: 0.95 }),
-      tok('() ', 'brGold', 0.62, 0.70),
-      tok('{', 'brViolet', 0.70, 0.76),
+      tok('():', 'brGold', 0.62, 0.76),
     ],
   },
   {
     num: '02', indent: 2, cursorColor: '#fbbf24',
-    ghostText: { colStart: 15, text: '"fast learner");', tGhostStart: 1.90, tAccept: 2.34 },
+    ghostText: { colStart: 15, text: '"fast learner")', tGhostStart: 1.90, tAccept: 2.34 },
     tokens: [
       tok('i', 'obj', 0.80, 1.15),
       tok('.', 'punct', 1.15, 1.25),
@@ -145,7 +145,7 @@ export const LINES = [
       tok('was', 'orange', 1.90, 2.22),
       tok(', ', 'punct', 2.22, 2.30),
       tok('"fast learner"', 'strGold', 2.34, 3.40, { hero: 1.28, snapIn: true }),
-      tok(');', 'brGold', 3.40, 3.54),
+      tok(')', 'brGold', 3.40, 3.54),
     ],
   },
   {
@@ -157,10 +157,10 @@ export const LINES = [
       tok('.', 'punct', 4.30, 4.36),
       tok('guess', 'fn', 4.36, 4.75),
       tok('(', 'brGold', 4.75, 4.82),
-      tok('i.wont', 'obj', 4.82, 5.58),
+      tok('i_wont', 'obj', 4.82, 5.58),
       tok('.', 'punct', 5.58, 5.64),
-      tok('everMind', 'danger', 5.66, 6.60, { hero: 1.30, selectAt: 5.90, selectUntil: 7.40, selectCol: '#2dd4bf' }),
-      tok(');', 'brGold', 6.60, 6.72),
+      tok('ever_mind', 'danger', 5.66, 6.60, { hero: 1.30, selectAt: 5.90, selectUntil: 7.40, selectCol: '#2dd4bf' }),
+      tok(')', 'brGold', 6.60, 6.72),
     ],
   },
   {
@@ -168,11 +168,10 @@ export const LINES = [
     tooltip: { colStart: 6, text: 'memory: ', typeText: 'never', t0: 7.40, t1: 10.10, borderCol: '#2dd4bf', typeCol: '#fb7185' },
     tokens: [
       tok('while ', 'kw', 6.95, 7.55),
-      tok('(', 'brGold', 7.55, 7.62),
-      tok('i.hold', 'fn', 7.62, 8.55, { hero: 1.25 }),
+      tok('i_hold', 'fn', 7.55, 8.55, { hero: 1.25 }),
       tok('(', 'brGold', 8.55, 8.62),
       tok('"the silence"', 'strGreen', 8.62, 9.85, { selectAt: 8.80, selectUntil: 10.20, selectCol: '#2dd4bf' }),
-      tok('))', 'brGold', 9.85, 10.05),
+      tok('):', 'brGold', 9.85, 10.05),
     ],
   },
   { num: '05', blank: true, indent: 0, tokens: [] },
@@ -184,8 +183,8 @@ export const LINES = [
       tSelect: 12.70,
       tAccept: 13.12,
       items: [
-        { kind: 'ƒ', color: '#fbbf24', label: 'your.name', sig: 'Memory' },
-        { kind: '□', color: '#2dd4bf', label: 'your.voice', sig: 'Echo' },
+        { kind: 'ƒ', color: '#fbbf24', label: 'your_name', sig: 'Memory' },
+        { kind: '□', color: '#2dd4bf', label: 'your_voice', sig: 'Echo' },
         { kind: '◇', color: '#fb7185', label: 'myself', sig: 'boolean' },
       ],
     },
@@ -194,7 +193,7 @@ export const LINES = [
       tok('.', 'punct', 11.88, 11.92),
       tok('blame', 'danger', 11.92, 12.18, { hero: 1.25 }),
       tok('(', 'brGold', 12.18, 12.22),
-      tok('your.name', 'fn', 13.12, 14.05, { hero: 1.28, snapIn: true, selectAt: 13.20, selectUntil: 15.00, selectCol: '#2dd4bf' }),
+      tok('your_name', 'fn', 13.12, 14.05, { hero: 1.28, snapIn: true, selectAt: 13.20, selectUntil: 15.00, selectCol: '#2dd4bf' }),
       tok(')', 'brGold', 14.05, 14.15),
     ],
   },
@@ -206,19 +205,18 @@ export const LINES = [
       tok('(', 'brGold', 15.65, 15.72),
       tok('into', 'kw', 15.72, 16.45),
       tok(', ', 'punct', 16.45, 16.52),
-      tok('my.stride', 'strGold', 16.52, 17.80, { hero: 1.20 }),
-      tok(');', 'brGold', 17.80, 17.95),
+      tok('my_stride', 'strGold', 16.52, 17.80, { hero: 1.20 }),
+      tok(')', 'brGold', 17.80, 17.95),
     ],
   },
   {
     num: '08', indent: 2, cursorColor: '#2dd4bf',
-    tooltip: { colStart: 8, text: 'eyes: ', typeText: 'Wandering[]', t0: 19.10, t1: 21.80, borderCol: '#fbbf24', typeCol: '#fbbf24' },
+    tooltip: { colStart: 8, text: 'eyes: ', typeText: 'str', t0: 19.10, t1: 21.80, borderCol: '#fbbf24', typeCol: '#fbbf24' },
     tokens: [
       tok('const ', 'kw', 18.20, 18.90),
       tok('eyes', 'teal', 18.90, 19.65),
       tok(' = ', 'punct', 19.65, 19.80),
-      tok('"wandering"', 'strGold', 19.80, 21.45, { hero: 1.25, selectAt: 20.10, selectUntil: 22.00, selectCol: '#2dd4bf' }),
-      tok(';', 'brGold', 21.45, 21.60),
+      tok('"wandering"', 'strGold', 19.80, 21.60, { hero: 1.25, selectAt: 20.10, selectUntil: 22.00, selectCol: '#2dd4bf' }),
     ],
   },
   { num: '09', blank: true, indent: 0, tokens: [] },
@@ -235,16 +233,16 @@ export const LINES = [
     },
     tokens: [
       tok('while ', 'kw', 24.00, 24.75),
-      tok('(!', 'brGold', 24.75, 24.85),
-      tok('i.feel', 'fn', 24.85, 25.50),
+      tok('not ', 'kw', 24.75, 24.85),
+      tok('i_feel', 'fn', 24.85, 25.50),
       tok('(', 'brGold', 25.50, 25.55),
       tok('"alive"', 'strGreen', 26.40, 27.60, { hero: 1.42, snapIn: true }),
-      tok(')) {', 'brGold', 27.60, 27.78),
+      tok('):', 'brGold', 27.60, 27.78),
     ],
   },
   {
     num: '11', indent: 4, cursorColor: '#ff4d6d',
-    ghostText: { colStart: 21, text: '"climax");', tGhostStart: 29.65, tAccept: 30.20 },
+    ghostText: { colStart: 21, text: '"climax")', tGhostStart: 29.65, tAccept: 30.20 },
     tokens: [
       tok('return ', 'kw', 28.00, 28.65),
       tok('burning', 'danger', 28.65, 29.40, { hero: 1.48, selectAt: 28.85, selectUntil: 31.80, selectCol: '#2dd4bf' }),
@@ -252,22 +250,16 @@ export const LINES = [
       tok('your', 'obj', 29.46, 29.62),
       tok(', ', 'punct', 29.62, 29.65),
       tok('"climax"', 'strGold', 30.20, 31.95, { hero: 1.52, snapIn: true }),
-      tok(');', 'brGold', 31.95, 32.15),
+      tok(')', 'brGold', 31.95, 32.15),
     ],
   },
   {
     num: '12', indent: 2, cursorColor: '#fbbf24',
     tokens: [
-      tok('}', 'brViolet', 32.22, 32.34),
-      tok(' // end while', 'comment', 32.34, 32.46, { italic: true }),
+      tok('# end while', 'comment', 32.22, 32.46, { italic: true }),
     ],
   },
-  {
-    num: '13', indent: 0, cursorColor: '#ff6b35',
-    tokens: [
-      tok('}', 'brViolet', 32.50, 32.64),
-    ],
-  },
+  { num: '13', blank: true, indent: 0, tokens: [] }, // Python: no closing brace!
 ];
 
 // Song-Synced Graph-Editor 3D Camera Choreography (macro 212-265 + IntelliSense pullback + Terminal Dive!)

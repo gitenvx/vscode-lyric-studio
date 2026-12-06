@@ -15,6 +15,15 @@ const BRAND = META.author || 'STUDIO';
 const BRAND_TAB = META.brandTab || (BRAND.toLowerCase().replace(/[^a-z0-9]/g, '') || 'studio') + '.ts';
 const FILE_TITLE = META.title || 'main.ts';
 const FN_NAME = META.fnName || 'play';
+// Custom CWD display (optional META.cwdPath, e.g. 'mohfathuloh/lyrics/songtitle-artist'):
+// segment 1 = Explorer root + terminal user, full path = breadcrumbs, rest = terminal ~/ path.
+// Unset = legacy behaviour (BRAND root, 'src' breadcrumb, BRAND terminal path).
+const CWD_PATH = String(META.cwdPath || '').trim().replace(/^\/+|\/+$/g, '');
+const CWD_SEGS = CWD_PATH ? CWD_PATH.split('/').filter(Boolean) : [];
+const CWD_ROOT = CWD_SEGS[0] || BRAND;
+const CWD_TERM = CWD_SEGS.length > 1 ? CWD_SEGS.slice(1).join('/') : (CWD_PATH || BRAND);
+const RUN_CMD = FILE_TITLE.endsWith('.py') ? `python ${FILE_TITLE}` : `bun run ${FILE_TITLE}`;
+const FN_LABEL = FILE_TITLE.endsWith('.py') ? 'def ' : 'fn ';
 const FILE_ICON = META.fileIcon || 'TS';
 const LANG_LABEL = META.langLabel || 'TypeScript';
 const TAB_COL = META.tabIconCol || '#c2410c';
@@ -1284,7 +1293,7 @@ export async function createTypographyEngine(canvas) {
     c.fillText('EXPLORER', sideX + 30, winY + titleH + 48);
     c.font = `700 27px "CascadiaCodeLocal", monospace`;
     c.fillStyle = '#e6edf3';
-    c.fillText(`▾ ${BRAND}`, sideX + 24, winY + titleH + 108);
+    c.fillText(`▾ ${CWD_ROOT}`, sideX + 24, winY + titleH + 108);
 
     const treeItems = CHOREO.EXPLORER_FILES || [
       { indent: 1, icon: '▾', iconCol: '#9ca3af', name: 'src', col: '#cbd5e1' },
@@ -1351,7 +1360,7 @@ export async function createTypographyEngine(canvas) {
     c.font = `500 24px "CascadiaCodeLocal", monospace`;
     let bcX = edX + 32; const bcY = winY + titleH + tabH + 42;
     const drawCrumb = (txt, col) => { c.fillStyle = col; c.fillText(txt, bcX, bcY); bcX += c.measureText(txt).width; };
-    drawCrumb(BRAND, '#a78bfa'); drawCrumb('  ›  src  ›  ', '#6b7280'); drawCrumb(FILE_TITLE, '#9ca3af'); drawCrumb('  ›  ', '#6b7280'); drawCrumb('fn ', '#ff4d6d'); drawCrumb(FN_NAME, '#fbbf24');
+    if (CWD_SEGS.length) { drawCrumb(CWD_SEGS.join('  ›  '), '#a78bfa'); drawCrumb('  ›  ', '#6b7280'); } else { drawCrumb(BRAND, '#a78bfa'); drawCrumb('  ›  src  ›  ', '#6b7280'); } drawCrumb(FILE_TITLE, '#9ca3af'); drawCrumb('  ›  ', '#6b7280'); drawCrumb(FN_LABEL, '#ff4d6d'); drawCrumb(FN_NAME, '#fbbf24');
 
     // 7. Integrated Terminal Panel Shell
     const termTabs = META.termTabs || ['PROBLEMS', 'OUTPUT', 'TERMINAL', 'DEBUG CONSOLE'];
@@ -1429,7 +1438,7 @@ export async function createTypographyEngine(canvas) {
 
     // Live Integrated Terminal
     const termLines = CHOREO.TERMINAL_LOGS || [
-      { t0: 0.15, t1: 0.55, prefix: `${BRAND.toLowerCase()}@dev `, pCol: '#98c379', text: `~/${BRAND} (main*) $ bun run ${FILE_TITLE}`, col: '#d1d5db' },
+      { t0: 0.15, t1: 0.55, prefix: `${CWD_ROOT.toLowerCase()}@dev `, pCol: '#98c379', text: `~/${CWD_TERM} (main*) $ ${RUN_CMD}`, col: '#d1d5db' },
     ];
     c.font = `500 25px "CascadiaCodeLocal", monospace`;
     let rowIdx = 0;

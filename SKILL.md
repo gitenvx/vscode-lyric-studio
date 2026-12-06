@@ -129,6 +129,10 @@ export const LINES = phrases.map(([t]) => ({ tokens: [tok('l("', 'fn', ...), tok
 { num: '05', blank: true, indent: 0, tokens: [] }, // Stanza breathing room!
 ```
 
+#### A2. Python Skin & Custom CWD (local patch, 2026-12-06)
+- **Python skin**: set `META.title: '<slug>.py'`, `fileIcon: 'PY'`, `langLabel: 'Python'`, `fnName` in `snake_case`; author LINES as idiomatic Python (`async def name():`, `if/while/for`, `:` block openers, NO `;` / `{ }`, `snake_case` verbs). `lint_choreography.mjs` auto-detects Python (`IS_PY`) and applies Python construct/comment/header rules; TS projects still lint unchanged. Terminal Dive runs `python <file>.py`; breadcrumbs show `def` instead of `fn`.
+- **Custom CWD**: optional `META.cwdPath: 'mohfathuloh/lyrics/<song>-<artist>'` — segment 1 becomes the Explorer root + terminal user, the full path becomes the breadcrumbs, and the remainder becomes the terminal `~/...` path. Unset = legacy behaviour (BRAND root, `src` breadcrumb). `templates/choreography.template.js` ships as the Python + cwdPath reference example.
+
 #### B. Warm High-Contrast Look & Micro-UI Craft Quotas
 - **Warm High-Contrast Look (Default)**: Keep `caretFlare: true`, `statusBarBg: '#d4a017'`, `statusBarDarkText: true`, `darkFx: 0.35`, `darkDesat: 0`, `blurAmount: 1.45`, `camBold: 1.65`, and alternate `cursorColor` per line (`#fbbf24`, `#fb7185`, `#2dd4bf`, `#34d399`, `#ff4d6d`).
 - **Mandatory Micro-UI Craft (ZERO Dummy Placeholders!)**:
